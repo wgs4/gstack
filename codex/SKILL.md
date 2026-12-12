@@ -799,11 +799,11 @@ must be the file's terminal heading.
 
 **Model (review paths are PINNED — WGS fork):** Review, Challenge, and the
 custom-instructions Review path all pin the reviewer explicitly via the
-`-c 'model="gpt-6-astra"' -c 'review_model="gpt-6-astra"' -c 'model_reasoning_effort="max"'` token, whose single source of truth is
+`-c 'model="gpt-6.3-astra"' -c 'review_model="gpt-6.3-astra"' -c 'model_reasoning_effort="max"'` token, whose single source of truth is
 `scripts/resolvers/constants.ts`. Today that resolves to:
 
 ```
--c 'model="gpt-6-astra"' -c 'review_model="gpt-6-astra"' -c 'model_reasoning_effort="max"'
+-c 'model="gpt-6.3-astra"' -c 'review_model="gpt-6.3-astra"' -c 'model_reasoning_effort="max"'
 ```
 
 Upstream gstack hardcodes no model, so /codex inherits the `model = ` line in
@@ -833,7 +833,7 @@ flag-shape note below).
 - **Challenge (2B):** `max` — pinned; adversarial depth is the whole job
 - **Consult (2C):** `max` — pinned; was `medium` for latency, now quality-first
 
-**Why `max` and not `ultra`.** `codex debug models` lists six levels for `gpt-6-astra`:
+**Why `max` and not `ultra`.** `codex debug models` lists six levels for `gpt-6.3-astra`:
 low, medium, high, xhigh, max, ultra. `max` is "Maximum reasoning depth for the hardest
 problems". `ultra` is "Maximum reasoning **with automatic task delegation**" — it is not
 simply more thinking, it lets the model spawn delegated sub-tasks. That breaks the
@@ -909,7 +909,7 @@ If token count is not available, display: `Tokens: unknown`
   `invalid_request_error` naming a model. Two distinct causes:
   1. `The '<model>' model requires a newer version of Codex` — the CLI is too old for
      the pinned reviewer. Fix: `npm install -g @openai/codex`. (This is exactly what
-     `gpt-6-astra` returned on codex-cli 0.145.0; it needs >= 0.153.4.)
+     `gpt-6.3-astra` returned on codex-cli 0.145.0; it needs >= 0.153.4.)
   2. `The '<model>' model is not supported when using Codex with a ChatGPT account` —
      an entitlement problem for this account.
 
@@ -950,13 +950,13 @@ Print one line directly under the `CODEX SAYS` header, distinguishing what was
 reported):
 
 ```
-Reviewer: requested gpt-6-astra / max — confirmed gpt-6-astra / max
+Reviewer: requested gpt-6.3-astra / max — confirmed gpt-6.3-astra / max
 ```
 
 Rules:
 - If the confirmed model does NOT match the requested model, something overrode the pin.
   Report a configuration error naming both models. Do not present the findings as a
-  `gpt-6-astra` review.
+  `gpt-6.3-astra` review.
 - If no header was captured, write `confirmed unknown` — never assume the pin took.
   Requested is not confirmed.
 - If stderr carries a model 400, follow the Error Handling entry above: that is an

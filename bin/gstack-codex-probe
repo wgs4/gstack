@@ -70,7 +70,7 @@ _gstack_codex_model_probe() {
   # round trip can pass while every review still dies on a 400 -- which is
   # exactly what a too-old CLI does ("requires a newer version of Codex").
   # Override for local experiments with GSTACK_CODEX_REVIEWER_MODEL.
-  local _rev_model="${GSTACK_CODEX_REVIEWER_MODEL:-gpt-6-astra}"
+  local _rev_model="${GSTACK_CODEX_REVIEWER_MODEL:-gpt-6.3-astra}"
   local _cache="$_gstack_home/.codex-model-probe"
   # Cache signature: config.toml + auth.json mtimes. Editing the model pin
   # or re-logging-in invalidates the cached MODEL_OK immediately.
@@ -86,7 +86,7 @@ _gstack_codex_model_probe() {
   case "$_auth_m" in ''|*[!0-9]*) _auth_m=0 ;; esac
   # Include the probed reviewer model in the signature: without it, changing
   # the pin reads back a stale MODEL_OK for the *previous* model.
-  _sig="${_cfg_m}-${_auth_m}-${GSTACK_CODEX_REVIEWER_MODEL:-gpt-6-astra}"
+  _sig="${_cfg_m}-${_auth_m}-${GSTACK_CODEX_REVIEWER_MODEL:-gpt-6.3-astra}"
   local _now
   _now=$(date +%s 2>/dev/null || echo 0)
   if [ -f "$_cache" ]; then

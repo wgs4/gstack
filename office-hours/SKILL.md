@@ -813,7 +813,7 @@ Then add the context block and mode-appropriate instructions:
 ```bash
 TMPERR_OH=$(mktemp /tmp/codex-oh-err-XXXXXXXX)
 _REPO_ROOT=$(git rev-parse --show-toplevel) || { echo "ERROR: not in a git repo" >&2; exit 1; }
-codex exec "$(cat "$CODEX_PROMPT_FILE")" -C "$_REPO_ROOT" -s read-only -c 'model="gpt-6-astra"' -c 'review_model="gpt-6-astra"' -c 'model_reasoning_effort="max"' -c 'web_search="cached"' < /dev/null 2>"$TMPERR_OH"
+codex exec "$(cat "$CODEX_PROMPT_FILE")" -C "$_REPO_ROOT" -s read-only -c 'model="gpt-6.3-astra"' -c 'review_model="gpt-6.3-astra"' -c 'model_reasoning_effort="max"' -c 'web_search="cached"' < /dev/null 2>"$TMPERR_OH"
 ```
 
 Use a 20-minute timeout (`timeout: 1200000`) — the reviewer runs at `max` reasoning, which is far slower than the `high` this path used to use. After the command completes, read stderr:
@@ -1068,11 +1068,11 @@ If Codex is available, use AskUserQuestion:
 
 If user chooses A, launch both voices simultaneously:
 
-1. **Codex** (via Bash, `gpt-6-astra` at `model_reasoning_effort="max"`):
+1. **Codex** (via Bash, `gpt-6.3-astra` at `model_reasoning_effort="max"`):
 ```bash
 TMPERR_SKETCH=$(mktemp /tmp/codex-sketch-XXXXXXXX)
 _REPO_ROOT=$(git rev-parse --show-toplevel) || { echo "ERROR: not in a git repo" >&2; exit 1; }
-codex exec "For this product approach, provide: a visual thesis (one sentence — mood, material, energy), a content plan (hero → support → detail → CTA), and 2 interaction ideas that change page feel. Apply beautiful defaults: composition-first, brand-first, cardless, poster not document. Be opinionated." -C "$_REPO_ROOT" -s read-only -c 'model="gpt-6-astra"' -c 'model_reasoning_effort="max"' -c 'web_search="cached"' < /dev/null 2>"$TMPERR_SKETCH"
+codex exec "For this product approach, provide: a visual thesis (one sentence — mood, material, energy), a content plan (hero → support → detail → CTA), and 2 interaction ideas that change page feel. Apply beautiful defaults: composition-first, brand-first, cardless, poster not document. Be opinionated." -C "$_REPO_ROOT" -s read-only -c 'model="gpt-6.3-astra"' -c 'model_reasoning_effort="max"' -c 'web_search="cached"' < /dev/null 2>"$TMPERR_SKETCH"
 ```
 Use a 20-minute timeout (`timeout: 1200000`) — this voice runs at `max` reasoning, which is far slower than the `high`/`medium` it used before. After completion: `cat "$TMPERR_SKETCH" && rm -f "$TMPERR_SKETCH"`
 

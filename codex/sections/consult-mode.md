@@ -79,7 +79,7 @@ if [ -z "$PYTHON_CMD" ]; then
   exit 1
 fi
 # Fix 1: wrap with timeout (gtimeout/timeout fallback chain via probe helper)
-_gstack_codex_timeout_wrapper 1200 codex exec "<prompt>" -C "$_REPO_ROOT" -s read-only -c 'model="gpt-6-astra"' -c 'model_reasoning_effort="max"' -c 'web_search="cached"' --json < /dev/null 2>"$TMPERR" | PYTHONUNBUFFERED=1 "$PYTHON_CMD" -u -c "
+_gstack_codex_timeout_wrapper 1200 codex exec "<prompt>" -C "$_REPO_ROOT" -s read-only -c 'model="gpt-6.3-astra"' -c 'model_reasoning_effort="max"' -c 'web_search="cached"' --json < /dev/null 2>"$TMPERR" | PYTHONUNBUFFERED=1 "$PYTHON_CMD" -u -c "
 import sys, json
 turn_completed_count = 0
 turn_failed = False
@@ -154,7 +154,7 @@ if [ -z "$PYTHON_CMD" ]; then
 fi
 cd "$_REPO_ROOT" || exit 1
 # Fix 1: wrap with timeout (gtimeout/timeout fallback chain via probe helper)
-_gstack_codex_timeout_wrapper 1200 codex exec resume <session-id> "<prompt>" -c 'sandbox_mode="read-only"' -c 'model="gpt-6-astra"' -c 'model_reasoning_effort="max"' -c 'web_search="cached"' --json < /dev/null 2>"$TMPERR" | PYTHONUNBUFFERED=1 "$PYTHON_CMD" -u -c "
+_gstack_codex_timeout_wrapper 1200 codex exec resume <session-id> "<prompt>" -c 'sandbox_mode="read-only"' -c 'model="gpt-6.3-astra"' -c 'model_reasoning_effort="max"' -c 'web_search="cached"' --json < /dev/null 2>"$TMPERR" | PYTHONUNBUFFERED=1 "$PYTHON_CMD" -u -c "
 <same python streaming parser as above, with flush=True on all print() calls>
 "
 # Fix 1: same hang detection pattern as new-session block

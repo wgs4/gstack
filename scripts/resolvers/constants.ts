@@ -79,7 +79,7 @@ export const CODEX_WEB_SEARCH_FLAG = `-c 'web_search="cached"'`;
  *   - `model`        — the lever that actually works. Verified on codex-cli
  *                      0.153.4: `codex review` has NO -m/--model flag (its
  *                      --help lists none), so -c is the only route, and the
- *                      session header confirms `model: gpt-6-astra`.
+ *                      session header confirms `model: gpt-6.3-astra`.
  *   - `review_model` — a REAL config key in 0.153.4 (it is in the config
  *                      struct; --strict-config accepts it while rejecting a
  *                      bogus key). Passing it alone did NOT switch the
@@ -90,7 +90,7 @@ export const CODEX_WEB_SEARCH_FLAG = `-c 'web_search="cached"'`;
  *   - `model_reasoning_effort` — see below.
  *
  * Why `max` and not `ultra`: the 0.153.4 catalog (`codex debug models`) lists
- * six levels for gpt-6-astra — low, medium, high, xhigh, max, ultra. `max` is
+ * six levels for gpt-6.3-astra — low, medium, high, xhigh, max, ultra. `max` is
  * described as "Maximum reasoning depth for the hardest problems"; `ultra` is
  * "Maximum reasoning with automatic task delegation". `ultra` is therefore not
  * simply more thinking — it lets the model spawn delegated sub-tasks, which
@@ -105,7 +105,7 @@ export const CODEX_WEB_SEARCH_FLAG = `-c 'web_search="cached"'`;
  * design voices. Reasoning effort is dialled per path (see CODEX_*_EFFORT),
  * though all currently sit at `max`.
  */
-export const CODEX_MODEL = 'gpt-6-astra';
+export const CODEX_MODEL = 'gpt-6.3-astra';
 
 /** Alias kept for the review paths and the model assert, which read as "reviewer". */
 export const CODEX_REVIEWER_MODEL = CODEX_MODEL;
